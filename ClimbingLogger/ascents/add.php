@@ -1,0 +1,1 @@
+//Used to log a climb by userid and routeid

@@ -1,0 +1,1 @@
+// Used to delete an ascent logged by it's id
