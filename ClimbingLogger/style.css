@@ -1,0 +1,138 @@
+/* ---------- Page ---------- */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f1ea;          /* warm chalk color */
+    color: #2b2b2b;
+    margin: 0;
+    padding: 0 40px 40px 40px;
+}
+
+h2 {
+    color: #3d5a40;                     /* forest green */
+    border-bottom: 3px solid #d9822b;   /* orange accent */
+    padding-bottom: 6px;
+}
+
+h3 {
+    color: #3d5a40;
+    margin-top: 35px;
+}
+
+a {
+    color: #d9822b;
+}
+
+/* ---------- Navigation bar ---------- */
+nav {
+    background-color: #3d5a40;
+    color: #f4f1ea;                     /* colors the | dividers */
+    padding: 15px 20px;
+    margin: 0 -40px 25px -40px;         /* stretches the bar edge to edge */
+    font-size: large;
+}
+
+nav a {
+    color: #f4f1ea;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 8px;
+}
+
+nav a:hover {
+    color: #d9822b;
+}
+
+/* ---------- Tables ---------- */
+table {
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #3d5a40;
+    color: white;
+}
+
+tr:nth-child(even) td {
+    background-color: #faf8f3;
+}
+
+tr:hover td {
+    background-color: #f1e4d3;          /* highlights the row under the mouse */
+}
+
+/* ---------- Forms ---------- */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 6px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #d9822b;
+}
+
+/* All buttons */
+input[type="submit"] {
+    background-color: #3d5a40;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+input[type="submit"]:hover {
+    background-color: #2c432f;
+}
+
+/* Delete buttons in red */
+input[value="Delete"] {
+    background-color: #b23a3a;
+}
+
+input[value="Delete"]:hover {
+    background-color: #8c2c2c;
+}
+
+/* ---------- Messages from the certification check ---------- */
+.error,
+.success {
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.error {
+    color: #8c2c2c;
+    background-color: #f8dcdc;
+    border-left: 5px solid #b23a3a;
+}
+
+.success {
+    color: #2c432f;
+    background-color: #dcefdc;
+    border-left: 5px solid #3d5a40;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    margin-top: 40px;
+    color: gray;
+    font-size: small;
+}
