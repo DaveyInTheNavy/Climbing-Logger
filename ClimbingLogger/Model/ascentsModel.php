@@ -1,4 +1,6 @@
 <?php
+
+    // Function to get all ascents
     function getAllAscents($conn) {
         $query = "SELECT ascents.ascentId, ascents.dateClimbed, ascents.attempts, ascents.result,
                 users.name AS climberName,
@@ -10,7 +12,8 @@
         $result = mysqli_query($conn, $query);
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
-
+    
+    // Function to get a single ascent by ID
     function getAscent($conn, $ascentId) {
         $stmt = mysqli_prepare($conn,"SELECT * FROM ascents WHERE ascentId = ?");
         mysqli_stmt_bind_param($stmt, "i", $ascentId);
@@ -19,6 +22,7 @@
         return mysqli_fetch_assoc($result);
     }
 
+    // Function to add a new ascent
     function addAscent($conn, $userId, $routeId, $dateClimbed, $attempts, $result) {
         $stmt = mysqli_prepare($conn,"INSERT INTO ascents (userId, routeId, dateClimbed, attempts, result)
         VALUES (?, ?, ?, ?, ?)");
@@ -26,6 +30,7 @@
         mysqli_stmt_execute($stmt);
     }
 
+    // Function to update an existing ascent
     function updateAscent($conn, $ascentId, $userId, $routeId, $dateClimbed, $attempts, $result) {
         $stmt = mysqli_prepare($conn, "UPDATE ascents SET userId = ?, routeId = ?, dateClimbed = ?, attempts = ?, result = ? 
         WHERE ascentId = ?");
@@ -33,12 +38,14 @@
         mysqli_stmt_execute($stmt);
     }
 
+    // Function to delete an ascent
     function deleteAscent($conn, $ascentId) {
         $stmt = mysqli_prepare($conn, "DELETE FROM ascents WHERE ascentId = ?");
         mysqli_stmt_bind_param($stmt, "i", $ascentId);
         mysqli_stmt_execute($stmt);
     }
 
+    // Function to check if a user has the required certification for a route
     function hasRequiredCert($user, $route) {
         if ($route['requiredCert'] == 'Belay') {
             return $user['belayCertified'] == 1;

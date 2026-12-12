@@ -5,6 +5,7 @@
     require __DIR__.'/../Model/usersModel.php';
     require __DIR__.'/../Model/routesModel.php';
 
+    // Initialize variables for ascent data and form actions
     $ascentId = -1;
     $userId = "";
     $routeId = "";
@@ -12,14 +13,17 @@
     $attempts = 1;
     $climbResult = "Sent";
 
+    // Initialize variables for messages and form actions
     $message = "";
     $messageType = "";
 
+    // Initialize variables for form actions
     $add = false;
     $edit = false;
     $update = false;
     $delete = false;
 
+    // Check if a ascentId is set in the POST request and determine the action (add, edit, update, delete)
     if (isset($_POST["ascentId"])) {
         $ascentId = (int) $_POST['ascentId'];
         $add = isset($_POST['add']);
@@ -38,6 +42,7 @@
         $user = getUser($conn, $userId);
         $route = getRoute($conn, $routeId);
 
+        //If statement to check if the user has the required certification for the route. If not, set an error message and prevent the ascent from being logged or updated. Else they add the ascent or update an ascent.
         if (!hasRequiredCert($user, $route)) {
             $message = $user['name'] . " needs a " . $route['requiredCert'] .
             " certification to climb " . $route['name'] . ".";

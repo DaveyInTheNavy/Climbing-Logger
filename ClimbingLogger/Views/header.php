@@ -1,5 +1,5 @@
 <?php
-//This is going to be the header for all of our pages. It will include the nav bar and the opening html tags. Nav links point to the controller pages because that is what is going to load each page.
+// This is the header. Nav links point to the controller pages because that is what is going to load each page.
 //There is no closing tags because the footer will close our html and body tags.
 ?>
 

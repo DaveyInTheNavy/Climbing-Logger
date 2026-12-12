@@ -2,6 +2,7 @@
     require __DIR__ . '/../Model/dbconnect.php';
     require __DIR__ . '/../Model/routesModel.php';
 
+    // Initialize variables for route data and form actions
     $routeId = -1;
     $name = "";
     $type = "Boulder";
@@ -10,11 +11,13 @@
     $color = "";
     $requiredCert = "None";
 
+    // Initialize variables for messages and form actions
     $add = false;
     $edit = false;
     $update = false;
     $delete = false;
 
+    // Check if a routeId is set in the POST request and determine the action (add, edit, update, delete)
     if (isset($_POST["routeId"])) {
         $routeId = (int) $_POST['routeId'];
         $add = isset($_POST['add']);

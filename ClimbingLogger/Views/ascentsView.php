@@ -21,6 +21,7 @@
                 <th></th>
             </tr>
 
+            <?php // Loop through the ascents and display them in the table ?>
             <?php foreach ($ascents as $row): ?>
                 <tr>
                     <td><?php echo $row["dateClimbed"]; ?></td>
