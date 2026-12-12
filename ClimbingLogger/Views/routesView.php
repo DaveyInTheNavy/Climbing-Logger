@@ -18,6 +18,7 @@
                 <th></th>
             </tr>
 
+            <?php // Loop through the routes and display them in the table ?>
             <?php foreach ($routes as $row): ?>
                 <tr>
                     <td><?php echo $row["routeId"]; ?></td>

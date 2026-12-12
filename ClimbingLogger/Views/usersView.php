@@ -17,6 +17,7 @@ require __DIR__ . '/header.php';
                 <th></th>
             </tr>
 
+            <?php // Loop through the users and display them in the table ?>
             <?php foreach ($users as $row): ?>
                 <tr>
                     <td><?php echo $row['userId']; ?></td>
